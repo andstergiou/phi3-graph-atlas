@@ -153,7 +153,7 @@ dd.copyable .tex:hover{border-color:var(--accent);color:var(--accent-ink)}
 <header>
   <h1>φ³ Graph Atlas <small>tensor structures of <span class="sym">β<sub>ijk</sub></span> and <span class="sym">γ<sub>φ</sub></span></small></h1>
   <button class="about-toggle" id="about" type="button" aria-expanded="false">Conventions and sources</button>
-  <div class="conv">Conventions: d = 6 − ε, λ<sub>0</sub> = μ<sup>ε/2</sup>(λ + Z-poles), so <span class="hat">β</span> = −(ε/2)λ + β and an L-loop 1/ε residue a<sub>1</sub> gives β<sub>L</sub> = L·a<sub>1</sub>, γ<sub>L</sub> = L·(residue of Z<sub>φ</sub><sup>1/2</sup>); the loop factor is absorbed into the real coupling λ (Schnetz's convention; arXiv:2507.20761 uses iλ, a relative (−1)<sup>L</sup>), so the one-loop β is the triangle λ<sub>iab</sub>λ<sub>jbc</sub>λ<sub>kca</sub> with coefficient 1 (V1.1) and γ<sub>φ</sub> = −(1/12) λ<sub>iab</sub>λ<sub>jab</sub> (S1.1). S&nbsp;=&nbsp;1/|Aut| is the symmetry factor, automorphisms counted with the external legs held fixed and parallel lines included. |stab| counts the permutations of ijk (ij for a propagator) leaving the tensor unchanged, orbit = 6/|stab| (2/|stab|) its distinct terms; every coefficient multiplies their sum, so β<sub>L</sub> = L·(1/ε residue of Z<sub>λ</sub>) and γ<sub>φ,L</sub> = −L·(1/ε residue of Z<sub>φ</sub><sup>−½</sup>). The O(N) value is that of one term, so a structure contributes coefficient × orbit × O(N) value at O(N).</div>
+  <div class="conv">Conventions: d = 6 − ε, λ<sub>0</sub> = μ<sup>ε/2</sup>(λ + Z-poles), so <span class="hat">β</span> = −(ε/2)λ + β and an L-loop 1/ε residue a<sub>1</sub> gives β<sub>L</sub> = L·a<sub>1</sub>, γ<sub>L</sub> = L·(residue of Z<sub>φ</sub><sup>1/2</sup>); the loop factor is absorbed into the real coupling λ (Schnetz's convention; arXiv:2507.20761 uses iλ, a relative (−1)<sup>L</sup>), so the one-loop β is the triangle λ<sub>iab</sub>λ<sub>jbc</sub>λ<sub>kca</sub> with coefficient 1 (V1.1) and γ<sub>φ</sub> = −(1/12) λ<sub>iab</sub>λ<sub>jab</sub> (S1.1). S&nbsp;=&nbsp;1/|Aut| is the symmetry factor, automorphisms counted with the external legs held fixed and parallel lines included. |stab| counts the permutations of ijk (ij for a propagator) leaving the tensor unchanged, orbit = 6/|stab| (2/|stab|) its distinct terms; every coefficient multiplies their sum, so β<sub>L</sub> = L·(1/ε residue of Z<sub>λ</sub>) and γ<sub>φ,L</sub> = −L·(1/ε residue of Z<sub>φ</sub><sup>−½</sup>). The percolation factor is Schnetz's group factor of one term for the n-state Potts theory (percolation is n = 1; the theory has n − 1 fields), and a structure contributes coefficient × orbit × percolation factor in that reduction.</div>
   <div class="prov">Graph ordering and the six-loop input data follow O. Schnetz's <a href="https://github.com/oliverschnetz/HyperlogProcedures">HyperlogProcedures</a> 0.8; the structures and every coefficient shown here were extracted and recomputed by tensorial minimal subtraction (MS-bar) with Claude Fable 5.1. The full set of 35208 structures is available as <a href="phi3_atlas.json" download>phi3_atlas.json</a> (36.9 MB). Provenance, citation and licence (CC BY 4.0): <a href="https://github.com/andstergiou/phi3-graph-atlas">github.com/andstergiou/phi3-graph-atlas</a>.</div>
   <div class="rowbreak"></div>
   <div class="tabs" id="tabs" role="tablist"></div>
@@ -322,7 +322,11 @@ function stabWhy(s){                                                   // |stab|
                            : s.stab+' of the '+n+' permutations of '+idx+' leave the tensor unchanged';
   return fix + ', so it has '+s.orbit+' distinct terms; '+what+' multiply their sum.';
 }
-function prettyN(s){ return pretty(s).replace(/\bn\b/g,'N'); }   // O(N) polynomials: capital N
+// group factor: phi^4 reduces to O(N) in the field count N; phi^3 to the percolation
+// (n-state Potts) factor, which keeps Schnetz's lowercase n -- a different quantity
+const GF_LABEL = 3 === 3 ? 'percolation factor' : 'O(N) value';
+function gfRaw(s){ return 3 === 3 ? String(s) : String(s).replace(/\bn\b/g,'N'); }
+function prettyN(s){ return pretty(gfRaw(s)); }
 
 // ---- list ----
 let current = null, L = orders[0], filter = '', irrOnly = false, primOnly = false, kindOnly = '', symOnly = '';
@@ -556,7 +560,7 @@ function details(s){
   h.push('<dt>symmetry factor</dt><dd class="math" title="1/|Aut|, automorphisms with the external legs held fixed, parallel lines included">'+symf(s)+'</dd>');
   h.push('<dt>tensor</dt>'+copyable(s.tensor, tensor(s.tensor), 'mono', 'tensor'));
   h.push('<dt>|stab| · orbit</dt><dd>'+s.stab+' · '+s.orbit+'<span class="why">'+stabWhy(s)+'</span></dd>');
-  h.push('<dt>O(N) value</dt>'+copyable(String(s.On).replace(/\bn\b/g,'N'), prettyN(s.On), 'math'));
+  h.push('<dt>'+GF_LABEL+'</dt>'+copyable(gfRaw(s.On), prettyN(s.On), 'math'));
   if (s.kind==='4'){
     h.push('<dt>Z'+G('<sub>λ</sub>')+'</dt>'+copyable(s.Z, pretty(s.Z), 'math'));
     h.push('<dt>'+G('β')+'</dt>'+copyable(s.beta, pretty(s.beta), 'math'));
