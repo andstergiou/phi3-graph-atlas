@@ -185,25 +185,29 @@ not appear here.
 
 The graph ordering and the input data come from Oliver Schnetz's Maple package
 [HyperlogProcedures](https://github.com/oliverschnetz/HyperlogProcedures), version 0.8.
-The coefficients displayed here are not copied from the package: they are recomputed
-structure by structure by tensorial minimal subtraction, in an independent Python
-implementation, and checked against the published results.
+The coefficients displayed here were not copied from the package: they were extracted
+by **Claude Fable 5.1** with an independent Python implementation of the forest formula,
+and checked against Schnetz's published results. The integrals were not recomputed by
+AI.
 
-The structures and coefficients were extracted from HyperlogProcedures and recomputed
-with **Claude Fable 5.1**.
+If you use this atlas, please cite Schnetz's work alongside it:
 
-If you use this atlas, please cite:
-
+- O. Schnetz, *φ³ theory at six loops*, [arXiv:2505.15485]
+  (https://arxiv.org/abs/2505.15485).
 - O. Schnetz, *HyperlogProcedures*, version 0.8 (2025),
   <https://github.com/oliverschnetz/HyperlogProcedures>.
-- L. Benfatto and O. Zanusso, *Gradient properties of φ³ in d = 6 − ε*,
-  [arXiv:2507.20761](https://arxiv.org/abs/2507.20761), for the two- and three-loop
-  results this atlas is checked against.
 
-No HyperlogProcedures code is redistributed here. The package is offered under GPL-3.0
-on its repository (the 0.8 distribution itself ships no licence text); the graph
-topologies shown in this atlas are re-encoded from its graph list, and the numbers
-beside them are this project's own computation.
+Also consider citing
+
+- L. Benfatto and O. Zanusso, *Gradient properties of φ³ in d = 6 − ε*,
+  [arXiv:2507.20761](https://arxiv.org/abs/2507.20761)
+  
+for the two- and three-loop results this atlas is checked against.
+
+No HyperlogProcedures code is redistributed here. The package is offered under
+GPL-3.0 on its repository (the 0.8 distribution itself ships no licence text); the
+graph topologies shown in this atlas are re-encoded from its graph list, and the
+numbers beside them are this project's own computation.
 
 ## How the page is built
 
