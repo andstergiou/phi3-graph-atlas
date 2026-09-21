@@ -192,8 +192,7 @@ AI.
 
 If you use this atlas, please cite Schnetz's work alongside it:
 
-- O. Schnetz, *φ³ theory at six loops*, [arXiv:2505.15485]
-  (https://arxiv.org/abs/2505.15485).
+- O. Schnetz, *φ³ theory at six loops*, [arXiv:2505.15485](https://arxiv.org/abs/2505.15485).
 - O. Schnetz, *HyperlogProcedures*, version 0.8 (2025),
   <https://github.com/oliverschnetz/HyperlogProcedures>.
 
