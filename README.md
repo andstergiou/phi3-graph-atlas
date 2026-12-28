@@ -1,10 +1,13 @@
 # φ³ Graph Atlas
 
 An interactive atlas of the tensor structures of the multiscalar φ³ beta function
-β<sub>ijk</sub> and the anomalous dimension γ<sub>φ</sub> in d = 6 − ε, through six
-loops, in minimal subtraction (MS-bar).
+β<sub>ijk</sub>, the anomalous dimension (γ<sub>φ</sub>)<sub>ij</sub> and the antisymmetric
+υ<sub>ij</sub> of the gradient-flow vector field in d = 6 − ε, through six loops, in minimal
+subtraction (MS-bar).
 
 **→ [andstergiou.github.io/phi3-graph-atlas](https://andstergiou.github.io/phi3-graph-atlas/)**
+
+**→ [The gradient-flow conditions](https://andstergiou.github.io/phi3-graph-atlas/conditions.html)** through five loops, on a second page.
 
 Its quartic companion is the [φ⁴ Graph Atlas](https://andstergiou.github.io/phi4-graph-atlas/).
 
@@ -21,6 +24,8 @@ and comes with
 - the symmetry factor S = 1/|Aut|, and |stab| and orbit, which say how the tensor behaves
   under permuting its external indices,
 - whether the graph is primitive,
+- for the 2422 asymmetric 1PI propagator structures at three to six loops, their coefficient in υ, with the marked pole tables at three to five loops,
+- for every β and υ coefficient through five loops, the gradient-flow conditions it enters,
 - a TikZ export of the drawing exactly as it appears on screen.
 
 **Non-factorisable only** hides the structures whose tensor really splits into lower
@@ -103,13 +108,97 @@ paste into a paper.
 On a phone the page becomes a single scrolling column — the list, then the graph, then its
 details — with the conventions and sources behind a toggle. Tapping a structure brings its
 graph into view, and the TeX buttons stay visible since there is no hover. This atlas is the
-heavier of the two, a 4.2 MB download that holds about 80 MB in memory once loaded.
+heavier of the two, a 4.3 MB download that holds about 80 MB in memory once loaded.
 
 The graph drawings are editable: drag a vertex to place it (it stays pinned), drag a
 handle to curve a line, and the layout you arrive at is kept in the browser per
 structure. The filter box takes structure numbers (`V6.12`, `D5.3`, `S2.1`), graph ids
-(`#431`) and coefficient names (`f_7`). Individual structures are addressable:
+(`#431`) and coefficient names (`f_7`). It also finds υ<sup>(5)</sup><sub>23</sub> by `Y5.23`,
+its name in the gradient conditions, or by `u5_23`, and all the structures with υ by `upsilon`.
+Individual structures are addressable:
 `…/#L6-27`.
+
+## The antisymmetric υ
+
+The 2422 asymmetric 1PI propagator structures at three, four, five and six loops (1, 18, 197
+and 2206) carry υ<sup>(L)</sup><sub>m</sub>. This is their coefficient in the antisymmetric
+υ<sub>ij</sub> of the gradient-flow vector field
+B<sub>ijk</sub> = β<sub>ijk</sub> − (υ<sub>im</sub>λ<sub>mjk</sub> + permutations). The
+asymmetric chains carry none, so **γ only** → **asymmetric** with **non-factorisable only** lists
+exactly these 2422.
+
+A structure enters as υ<sub>ij</sub> = υ<sup>(L)</sup><sub>m</sub> (G<sub>ji</sub> − G<sub>ij</sub>) + …,
+with G<sub>ij</sub> the tensor shown and leg i on its first external vertex. The index m counts
+the structures of a loop order from 1 in the order of their atlas numbers. υ is defined as in
+the [φ⁴ atlas](https://andstergiou.github.io/phi4-graph-atlas/), in the coupling of this one.
+The calculation of υ uses the coupling of
+[arXiv:2507.20761](https://arxiv.org/abs/2507.20761), and there the coefficients are
+(−1)<sup>L</sup> times those shown here, like every other L-loop coefficient.
+
+All 2422 coefficients are computed from marked Feynman integrals. The three-loop one is υ<sup>(3)</sup><sub>1</sub> = −137/10368. [arXiv:2507.20761](https://arxiv.org/abs/2507.20761) found it from the gradient-flow conditions, and the marked integrals give the same value. Five coefficients vanish at five loops and 75 at six.
+
+A mark is an internal vertex v. Momentum p enters at an end a and leaves at v, and Z<sub>a,v</sub> = Σ<sub>r</sub> z<sup>[r]</sup><sub>a,v</sub>/ε<sup>r</sup> is the counterterm of this graph in minimal subtraction. Vertex 1 is the end of leg j and vertex 2L the end of leg i. The coefficient follows from the simple poles as υ = ¼ Σ<sub>v</sub>(z<sup>[1]</sup><sub>1,v</sub> − z<sup>[1]</sup><sub>2L,v</sub>). The quarter is the φ⁴ atlas's half times k = ½, the scaling of the bare coupling in λ<sub>0</sub> = μ<sup>ε/2</sup>(λ + …).
+
+At five and six loops the sum over v can be done before any integral. The L-loop integrals cancel in it, and only counterterm graphs with at most L − 1 loops remain. The six-loop coefficients are known only in this form. For them the details pane shows the poles of the sum Δ = Σ<sub>v</sub>(Z<sub>j,v</sub> − Z<sub>i,v</sub>). Here p enters at the end of leg j or of leg i, and υ is a quarter of the simple pole.
+
+The values pass these tests:
+
+- They satisfy all gradient-flow conditions. With β and the lower υ inserted, these are 1, 10, 98 and 1000 independent equations in d = 6 at three, four, five and six loops.
+- Every power of log p² cancels in every coefficient.
+- The conditions do not see every part of υ, so the integrals have a test of their own. All momentum-space identities with one scalar product connect them in a system of linear equations. All 7937 equations at five loops and all 40491 at six loops hold. At five loops they and the relations among the marks would show an error in any single integral. At six loops this is so for 2100 of the 2253 marked and plain integrals that υ needs. 152 others agree with the equations too, but contain integrals that the equations do not test completely. The equations do not fix the last one. 1773 of the 2206 six-loop coefficients use only fully tested integrals.
+- At three and four loops independent forms of the calculation agree. At five loops the 3152 rows of the marked pole tables are calculated on their own, 2594 of them in two ways. Their sums over v are the sums that the counterterm graphs give, at every pole order.
+
+At three, four and five loops the marked pole table opens below the drawing, with one row for every Z<sub>a,v</sub>. Hovering a row rings the vertex a on the drawing and marks
+the vertex v, and clicking the row keeps the mark. **Copy as LaTeX** gives a table as a `tabular`.
+
+## The gradient-flow conditions
+
+The [conditions page](https://andstergiou.github.io/phi3-graph-atlas/conditions.html) lists the
+conditions for the RG flow to be gradient, T<sub>IJ</sub>B<sup>J</sup> = ∂<sub>I</sub>A, through
+five loops. B is the vector field above, β corrected by υ. There are 1219 conditions, in d = 6
+and in d = 6 − ε.
+
+Each condition is a polynomial set to zero. A structure name such as V5.2 or D2.5 stands for the
+β coefficient of that structure, normalised as everywhere in the atlas. A name such as Y5.23
+stands for the υ coefficient υ<sup>(5)</sup><sub>23</sub>. The one-loop coefficients, V1.1 = 1
+and D1.2 = −1/12, take their values and are not written. A condition can mix loop orders. G2.1,
+the only one at two loops, reads
+
+    V2.1 + 6 D2.5 + D2.6 = 0
+
+The conditions are derived order by order in the covariant form of the gradient equation. At each
+loop order only the metric and potential coefficients of that order are solved for. The lower ones
+enter as the particular solutions with their free coefficients set to zero. Each condition is
+reduced modulo the lower-loop conditions times monomials, so it carries no multiple of a lower one.
+
+The three ansätze for T<sub>IJ</sub> are nested, as in the φ⁴ atlas: any T<sub>IJ</sub> (a
+potential merely exists), the quasi-gradient form G<sub>IJ</sub> + ∂<sub>[I</sub>w<sub>J]</sub>
+with G<sub>IJ</sub> symmetric, and gradient flow proper, a symmetric metric G<sub>IJ</sub>. Each
+ansatz needs every condition of the ones above it, and d = 6 − ε needs every condition of d = 6.
+The number of conditions each ansatz needs:
+
+| loops | d = 6: any T<sub>IJ</sub> | quasi-gradient | gradient | d = 6 − ε: any T<sub>IJ</sub> | quasi-gradient | gradient |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2 | 1 | 1 | 1 | 1 | 1 | 1 |
+| 3 | 10 | 10 | 10 | 11 | 11 | 11 |
+| 4 | 85 | 98 | 99 | 96 | 109 | 110 |
+| 5 | 770 | 967 | 987 | 866 | 1076 | 1097 |
+| 6 | 7913 | 10547 | 10794 | 8779 | 11623 | 11891 |
+
+The six-loop row is counted, not listed. Written out as polynomials the six-loop conditions would
+run to millions of terms, since a five-loop condition already has a few hundred. At two and three
+loops the counts are those of arXiv:2507.20761. From three loops on, d = 6 − ε adds the
+conditions of every lower order: at five loops 96 = 85 + 10 + 1 for any T<sub>IJ</sub>.
+
+Every condition holds for the MS-bar β and υ of the atlas. Without υ they fail from three loops on, so β alone is not gradient. Then 8, 92 and 897 conditions fail at three, four and five loops.
+
+The conditions also say how far the gradient property fixes υ. With β and the lower υ inserted, the five-loop conditions constrain the 197 υ<sup>(5)</sup> with rank 98 in d = 6 and with rank 109 in d = 6 − ε, and they fix 14 of them individually. At six loops the equations constrain the 2206 υ<sup>(6)</sup> with rank 1000 in d = 6 and fix 149 of them individually.
+
+The page filters the conditions by loop order, by the ansatz and dimension that need them, and by
+coefficient or condition id (`V5.2`, `D2.5`, `Y5.23`, `G5.123`). Each coefficient in a condition
+links to its structure in the atlas. In the atlas, the details pane of every coefficient through
+five loops gives how many conditions it enters, how many of them each ansatz needs, which ones it
+leads, and a link to them.
 
 ## Conventions
 
@@ -126,7 +215,7 @@ structures and all 2 + 9 propagator structures.
 
 ## The data
 
-The whole set is in [`phi3_atlas.json`](phi3_atlas.json) — 36.6 MB, 3.9 MB gzipped —
+The whole set is in [`phi3_atlas.json`](phi3_atlas.json) — 38.0 MB, 3.9 MB gzipped —
 served next to the page, so it can be fetched directly:
 
 ```
@@ -142,6 +231,10 @@ It holds all loop orders in one document:
 | `structures` | one record each: `id`, `L`, `kind`, `num`, `edges`, `ext`, `stab`, `orbit`, `aut`, `prim`, `On`, `tensor`, `graph`, `onepi`, `vr`, `fac`, `sym`, `comp` |
 | `beta`, `beta_z`, `Z_lambda` | vertex-structure expressions, keyed by structure id |
 | `Zphi_minus_half`, `gamma_phi`, `gamma_phi_On` | propagator-structure expressions, keyed by structure id (`gamma_phi_On`: both orientations, percolation factor included) |
+| `upsilon_index` | for the 2422 structures that carry υ: the m of υ<sup>(L)</sup><sub>m</sub> |
+| `upsilon`, `upsilon_z` | υ<sup>(L)</sup><sub>m</sub> in the f-alphabet and in zeta notation, keyed by structure id |
+| `upsilon_poles` | the marked pole tables at three to five loops |
+| `upsilon_dZ` | at six loops: the poles [z<sup>[6]</sup>, …, z<sup>[1]</sup>] of Δ in zeta notation |
 
 Expressions are sympy-readable strings in `n` (the number of Potts states) and `epsilon`; `id` is unique across loop
 orders and is the registry number the atlas displays. Two reducibility flags travel with each structure:
@@ -152,12 +245,34 @@ also carry `sym`, true when the graph is symmetric under exchanging its two exte
 the |Aut| above (its symmetry factor is `1/aut`), and `prim`, the primitive flag. The file is written compact rather than
 indented — at this size indenting would add 22 MB — but it parses identically.
 
+Each entry of `upsilon_poles` has `labels` (registry vertex → number in the table), `orders`
+(the pole orders, highest first) and `rows`. A row `[a, v, z^[orders[0]], …, z^[1]]` holds the
+coefficients of Z<sub>a,v</sub> in zeta notation, in the coupling of this atlas.
+
+The conditions are in [`phi3_gradient.json`](phi3_gradient.json), 5.7 MB, 1.2 MB gzipped:
+
+| key | contents |
+| --- | --- |
+| `note`, `source` | conventions, provenance, licence |
+| `counts` | per loop order, the number of conditions each ansatz needs in `d=6` and in `d=6-eps` |
+| `first_needed` | per loop order, the number new at each level |
+| `names` | structure id → atlas name (`Y5.23` is υ<sup>(5)</sup><sub>23</sub>) |
+| `conditions` | one record each: `id`, `L`, `first_needed_by` (the weakest ansatz that needs it: `general` for any T<sub>IJ</sub>, `quasi-gradient` or `gradient`), `eps_only` (true when only d = 6 − ε needs it) and `terms` |
+
+A term is `[coefficient, [ids]]`, with the coefficient a rational number as a string. A vertex id
+stands for the β coefficient of that structure and a propagator id for its υ coefficient.
+
 ```python
 import json, sympy
 d = json.load(open('phi3_atlas.json'))
 v11 = next(s for s in d['structures'] if s['num'] == 'V1.1')
 print(d['beta'][str(v11['id'])])                  # 1, the one-loop triangle
 print(sympy.sympify(d['gamma_phi_On']['14524']))  # S1.1 reduced, in n: -n**2*(n - 2)/12
+print(d['upsilon']['14531'])                      # -137/10368, upsilon^(3)_1 of S3.5
+g = json.load(open('phi3_gradient.json'))
+c = next(c for c in g['conditions'] if c['id'] == 'G2.1')
+print([(q, [g['names'][str(f)] for f in fs]) for q, fs in c['terms']])
+# [('1', ['V2.1']), ('6', ['D2.5']), ('1', ['D2.6'])]
 ```
 
 ## Transcendentals: the f-alphabet
@@ -185,10 +300,12 @@ not appear here.
 
 The graph ordering and the input data come from Oliver Schnetz's Maple package
 [HyperlogProcedures](https://github.com/oliverschnetz/HyperlogProcedures), version 0.8.
-The coefficients displayed here were not copied from the package: they were extracted
-by **Claude Fable 5.1** with an independent Python implementation of the forest formula,
-and checked against Schnetz's published results. The integrals were not recomputed by
-AI.
+The β and γ coefficients displayed here were not copied from the package: they were
+extracted by **Claude Fable 5.1** with an independent Python implementation of the forest
+formula, and checked against Schnetz's published results. The integrals behind β and γ were
+not recomputed by AI.
+
+The calculation of υ, with its marked pole tables, was performed by **Claude Opus 5.5** at three and four loops and by **Claude Opus 5.6** at five and six loops. The integrals were evaluated with the `TwoPoint` procedure of HyperlogProcedures or taken from Schnetz's published list of φ³ two- and three-point functions. Where `TwoPoint` fails, exact reductions with integration by parts replace them. The gradient-flow conditions were derived and checked by **Claude Opus 5.5**, with an independent order-by-order solution of the gradient equation.
 
 If you use this atlas, please cite Schnetz's work alongside it:
 
@@ -201,7 +318,8 @@ Also consider citing
 - L. Benfatto and O. Zanusso, *Gradient properties of φ³ in d = 6 − ε*,
   [arXiv:2507.20761](https://arxiv.org/abs/2507.20761)
   
-for the two- and three-loop results this atlas is checked against.
+for the two- and three-loop results this atlas is checked against, and for the gradient-flow
+conditions and υ at three loops.
 
 No HyperlogProcedures code is redistributed here. The package is offered under
 GPL-3.0 on its repository (the 0.8 distribution itself ships no licence text); the
@@ -218,7 +336,11 @@ inlined data. The page is otherwise self-contained — all data is inlined as JS
 loads only [d3](https://d3js.org/) 7.9.0 from cdnjs (ISC licence) and two families from
 Google Fonts.
 
-It is about 35 MB uncompressed, 3.9 MB over the wire.
+It is about 38 MB uncompressed, 4.3 MB over the wire.
+
+The conditions page is built the same way, with the conditions inlined: 5.7 MB uncompressed,
+1.2 MB over the wire. The atlas page fetches [`phi3_gradient.json`](phi3_gradient.json)
+only when it first shows a coefficient's conditions.
 
 ## Licence
 

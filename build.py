@@ -11,6 +11,13 @@ file into what the site serves:
   phi3_atlas.json  the full data set: a structures list and expressions keyed
                    by structure id, for every loop order at once.
 
+When the directory also holds the gradient-flow conditions (conditions3.html and
+phi3_gradient.json, written by the same generator), it publishes them as well:
+
+  conditions.html     the conditions page, with the same doctype and charset and a
+                      header line giving its provenance and a link to the export.
+  phi3_gradient.json  the conditions, with a map from structure id to atlas name.
+
     python build.py <directory containing graph_atlas3.html>
 """
 
@@ -22,6 +29,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = 'https://github.com/andstergiou/phi3-graph-atlas'
 JSON_NAME = 'phi3_atlas.json'
+GRAD_NAME = 'phi3_gradient.json'
 
 HEAD = ('<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width,initial-scale=1">\n')
@@ -90,7 +98,32 @@ NOTE = (
     '1PI with no UV subdivergence, so its counterterm is a single 1/epsilon '
     'pole.  For a propagator a subgraph whose contraction leaves a scaleless '
     'graph does not count, so the lowest-order propagator structure is '
-    'primitive and no other is.')
+    'primitive and no other is.  '
+    'upsilon is given for the 2422 asymmetric 1PI propagator structures at three to '
+    'six loops: their coefficient upsilon^(L)_m in the antisymmetric upsilon_ij of the '
+    'gradient-flow vector field, B_ijk = beta_ijk - (upsilon_im g_mjk + perms), '
+    'upsilon_ij = upsilon^(L)_m (G_ji - G_ij) + ..., with G_ij the tensor of the '
+    'structure, leg i (the first entry of ext) on its first external vertex, and m '
+    'counted from 1 in the order of seq.  All of them are computed from marked Feynman '
+    'integrals.  upsilon_index gives m, and upsilon and upsilon_z give the value in '
+    'the f-alphabet and in zeta notation (z3 = zeta(3), z4 = zeta(4), ...).  '
+    'upsilon_poles holds the marked pole tables at three to five loops.  labels maps the '
+    'registry vertices to the vertex numbers of the table: 1 is the end of leg j and '
+    '2L the end of leg i.  Each row [a, v, z^[orders[0]], ..., z^[1]] gives, in zeta '
+    'notation, the counterterm Z_av = sum_r z^[r]_av / epsilon^r of the graph with '
+    'momentum entering at the end a and leaving at the marked vertex v.  upsilon is a '
+    'quarter of the sum over v of z^[1]_1v - z^[1]_tv, with t = 2L the end of leg i.  '
+    'At six loops only the sum over the marked vertex is calculated, and upsilon_dZ gives '
+    'its poles [z^[6], ..., z^[1]] in zeta notation: sum_v (Z_jv - Z_iv), with momentum '
+    'entering at the end of leg j or of leg i.  upsilon is a quarter of the last one.  '
+    'All of it is in the coupling of this atlas: (-1)^L times the values in the '
+    'coupling of arXiv:2507.20761.')
+
+# The page's record of upsilon -> the keys of the export.
+UPSILON = {'value': 'upsilon', 'value_z': 'upsilon_z', 'dZ': 'upsilon_dZ'}
+UPSILON_POLES = ('labels', 'orders', 'rows')
+UPSILON_CREDIT = ('The calculation of upsilon from marked Feynman integrals, with the marked pole tables, was performed '
+                  'by Claude Opus 5.5 at three and four loops and by Claude Opus 5.6 at five and six loops.')
 
 
 def extract_data(html):
@@ -129,24 +162,108 @@ def export(data, out):
             'four_point': sum(1 for e in data if e['kind'] == '4'),
             'two_point': sum(1 for e in data if e['kind'] == '2'),
             'by_loop': {str(k): by_loop[k] for k in sorted(by_loop)},
+            'upsilon': sum(1 for e in data if 'ups' in e),
         },
         'structures': [{k: e[k] for k in META if k in e} for e in data],
     }
     for src, name in list(FOUR_POINT.items()) + list(TWO_POINT.items()):
         doc[name] = {str(e['id']): e[src] for e in data if src in e}
+    doc['upsilon_index'] = {str(e['id']): e['ups']['index'] for e in data if 'ups' in e}
+    for src, name in UPSILON.items():
+        doc[name] = {str(e['id']): e['ups'][src] for e in data if src in e.get('ups', ())}
+    doc['upsilon_poles'] = {str(e['id']): {k: e['ups'][k] for k in UPSILON_POLES}
+                            for e in data if 'ups' in e and 'rows' in e['ups']}
+    if doc['upsilon_index']:
+        doc['source']['upsilon_calculation'] = UPSILON_CREDIT
     with open(out, 'w') as fh:
         # compact rather than indented: 35208 structures, and indenting adds 22 MB
         json.dump(doc, fh, separators=(',', ':'))
     return doc
 
 
+GRAD_NOTE = (
+    'Gradient-flow conditions of the multiscalar phi^3 beta function in MS-bar, through five '
+    'loops, in d = 6 and d = 6 - epsilon.  Each condition is sum over terms of '
+    'coefficient * product = 0.  A term is [coefficient, [ids]]: a vertex id stands for the '
+    'beta coefficient of that structure (normalised as in phi3_atlas.json), a propagator id for '
+    'its upsilon coefficient; names maps every id to its atlas name (Y5.23 is upsilon^(5)_23).  '
+    'The one-loop coefficients V1.1 = 1 and D1.2 = -1/12 take their values and are not written.  '
+    'The conditions are derived order by order in the covariant form T_IJ B^J = d_I A of the '
+    'gradient equation, solving at each loop order only for that order\'s metric and potential '
+    'coefficients, with the lower ones the particular solutions whose free coefficients are set '
+    'to zero.  The ansaetze are nested: gradient flow (a symmetric metric T_IJ = G_IJ) needs every '
+    'condition of the quasi-gradient form T_IJ = G_IJ + d_[I w_J], which needs every condition of an '
+    'arbitrary T_IJ ("general"), and d = 6 - epsilon needs every condition of d = 6, so gradient '
+    'flow in d = 6 - epsilon needs all of them.  first_needed_by is the weakest ansatz that already '
+    'needs a condition, and eps_only is true when only d = 6 - epsilon needs it.  counts gives, per '
+    'loop order, how many conditions each ansatz needs in d = 6 and in d = 6 - epsilon; '
+    'first_needed how many are new at each level.  Each condition is reduced modulo the lower-loop '
+    'conditions times monomials and the weaker levels.  Every condition holds for the MS-bar beta '
+    'and upsilon of phi3_atlas.json.')
+GRAD_CREDIT = 'The conditions were derived and checked by Claude Opus 5.5.'
+
+
+def publish_conditions(src, data):
+    """conditions.html and phi3_gradient.json, when the generator wrote them."""
+    page = os.path.join(src, 'conditions3.html')
+    grad = os.path.join(src, GRAD_NAME)
+    if not (os.path.exists(page) and os.path.exists(grad)):
+        return
+    with open(grad) as fh:
+        doc = json.load(fh)
+    names = {}
+    for e in data:
+        names[str(e['id'])] = 'Y%d.%d' % (e['L'], e['ups']['index']) if 'ups' in e else e['num']
+    used = {str(f) for c in doc['conditions'] for t in c['terms'] for f in t[1]}
+    out = {
+        'note': GRAD_NOTE,
+        'source': {'atlas': 'https://andstergiou.github.io/phi3-graph-atlas/conditions.html',
+                   'repository': REPO, 'derivation': GRAD_CREDIT, 'licence': 'CC BY 4.0'},
+        'counts': doc['counts'],
+        'first_needed': doc['first_needed'],
+        'names': {k: names[k] for k in sorted(used, key=int)},
+        'conditions': doc['conditions'],
+    }
+    gpath = os.path.join(HERE, GRAD_NAME)
+    with open(gpath, 'w') as fh:
+        fh.write('{\n')
+        keys = list(out)
+        for i, k in enumerate(keys):
+            end = ',\n' if i < len(keys) - 1 else '\n'
+            if k == 'conditions':      # one condition per line
+                fh.write(' "conditions": [\n' + ',\n'.join('  ' + json.dumps(c, separators=(',', ':')) for c in out[k]) + '\n ]' + end)
+            else:
+                fh.write(' ' + json.dumps(k) + ': ' + json.dumps(out[k], separators=(',', ':')) + end)
+        fh.write('}\n')
+    mb = os.path.getsize(gpath) / 1048576
+    print(f'{GRAD_NAME}  ({len(doc["conditions"])} conditions, {mb:.1f} MB)')
+
+    with open(page) as fh:
+        html = fh.read()
+    if html.lstrip().startswith('<!doctype') or 'class="prov"' in html:
+        raise SystemExit('the generated conditions page changed; update build.py')
+    i = html.index('<div class="conv">')
+    j = html.index('</div>', i) + len('</div>')
+    prov = ('<div class="prov">' + GRAD_CREDIT + f' The {len(doc["conditions"])} conditions are available as '
+            f'<a href="{GRAD_NAME}" download>{GRAD_NAME}</a> ({mb:.1f} MB), each coefficient named by its '
+            f'structure id. Provenance, citation and licence (CC BY 4.0): <a href="{REPO}">'
+            'github.com/andstergiou/phi3-graph-atlas</a>.</div>')
+    html = html[:j] + '\n  ' + prov + html[j:]
+    html = HEAD + html.replace('</style>', CSS.replace(CONV_RULE, '') + '</style>', 1)
+    with open(os.path.join(HERE, 'conditions.html'), 'w') as fh:
+        fh.write(html)
+    print(f'conditions.html ({len(html) / 1048576:.1f} MB)')
+
+
 def credit(n_structures, mb):
     return (
         '<div class="prov">Graph ordering and the six-loop input data follow '
         "O. Schnetz's <a href=\"https://github.com/oliverschnetz/HyperlogProcedures\">"
-        'HyperlogProcedures</a> 0.8; the structures and every coefficient shown here '
+        'HyperlogProcedures</a> 0.8; the structures and their β and γ coefficients '
         'were extracted and recomputed by tensorial minimal subtraction (MS-bar) with '
-        f'Claude Fable 5.1. The full set of {n_structures} structures is available as '
+        'Claude Fable 5.1. The calculation of υ, with the marked pole tables, was performed by '
+        'Claude Opus 5.5 at three and four loops and by Claude Opus 5.6 at five and six loops. '
+        f'The full set of {n_structures} structures is available as '
         f'<a href="{JSON_NAME}" download>{JSON_NAME}</a> ({mb:.1f} MB). Provenance, '
         f'citation and licence (CC BY 4.0): <a href="{REPO}">'
         'github.com/andstergiou/phi3-graph-atlas</a>.</div>')
@@ -186,6 +303,7 @@ def main():
     with open(out, 'w') as fh:
         fh.write(html)
     print(f'index.html    ({len(html) / 1048576:.1f} MB)')
+    publish_conditions(src, data)
 
 
 if __name__ == '__main__':
