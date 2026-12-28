@@ -108,7 +108,7 @@ paste into a paper.
 On a phone the page becomes a single scrolling column — the list, then the graph, then its
 details — with the conventions and sources behind a toggle. Tapping a structure brings its
 graph into view, and the TeX buttons stay visible since there is no hover. This atlas is the
-heavier of the two, a 4.3 MB download that holds about 80 MB in memory once loaded.
+heavier of the two, a 4.7 MB download that holds about 80 MB in memory once loaded.
 
 The graph drawings are editable: drag a vertex to place it (it stays pinned), drag a
 handle to curve a line, and the layout you arrive at is kept in the browser per
@@ -135,7 +135,7 @@ The calculation of υ uses the coupling of
 [arXiv:2507.20761](https://arxiv.org/abs/2507.20761), and there the coefficients are
 (−1)<sup>L</sup> times those shown here, like every other L-loop coefficient.
 
-All 2422 coefficients are computed from marked Feynman integrals. The three-loop one is υ<sup>(3)</sup><sub>1</sub> = −137/10368. [arXiv:2507.20761](https://arxiv.org/abs/2507.20761) found it from the gradient-flow conditions, and the marked integrals give the same value. Five coefficients vanish at five loops and 75 at six.
+All 2422 coefficients are computed from marked Feynman integrals. The three-loop one is υ<sup>(3)</sup><sub>1</sub> = −137/10368. [arXiv:1507.02174](https://arxiv.org/abs/1507.02174) found it from the gradient-flow conditions, and the marked integrals give the same value. Five coefficients vanish at five loops and 75 at six.
 
 A mark is an internal vertex v. Momentum p enters at an end a and leaves at v, and Z<sub>a,v</sub> = Σ<sub>r</sub> z<sup>[r]</sup><sub>a,v</sub>/ε<sup>r</sup> is the counterterm of this graph in minimal subtraction. Vertex 1 is the end of leg j and vertex 2L the end of leg i. The coefficient follows from the simple poles as υ = ¼ Σ<sub>v</sub>(z<sup>[1]</sup><sub>1,v</sub> − z<sup>[1]</sup><sub>2L,v</sub>). The quarter is the φ⁴ atlas's half times k = ½, the scaling of the bare coupling in λ<sub>0</sub> = μ<sup>ε/2</sup>(λ + …).
 
@@ -185,10 +185,9 @@ The number of conditions each ansatz needs:
 | 5 | 770 | 967 | 987 | 866 | 1076 | 1097 |
 | 6 | 7913 | 10547 | 10794 | 8779 | 11623 | 11891 |
 
-The six-loop row is counted, not listed. Written out as polynomials the six-loop conditions would
-run to millions of terms, since a five-loop condition already has a few hundred. At two and three
-loops the counts are those of arXiv:2507.20761. From three loops on, d = 6 − ε adds the
-conditions of every lower order: at five loops 96 = 85 + 10 + 1 for any T<sub>IJ</sub>.
+The six-loop row is counted, not listed. Written out as polynomials the six-loop conditions would run to millions of terms, since a five-loop condition already has a few hundred. From three loops on, d = 6 − ε adds the conditions of every lower order: at five loops 96 = 85 + 10 + 1 for any T<sub>IJ</sub>.
+
+[arXiv:1507.02174](https://arxiv.org/abs/1507.02174) found the 1 and 10 conditions that any T<sub>IJ</sub> needs in d = 6 at two and three loops. [arXiv:2507.20761](https://arxiv.org/abs/2507.20761) found the one that d = 6 − ε adds at three loops.
 
 Every condition holds for the MS-bar β and υ of the atlas. Without υ they fail from three loops on, so β alone is not gradient. Then 8, 92 and 897 conditions fail at three, four and five loops.
 
@@ -313,13 +312,10 @@ If you use this atlas, please cite Schnetz's work alongside it:
 - O. Schnetz, *HyperlogProcedures*, version 0.8 (2025),
   <https://github.com/oliverschnetz/HyperlogProcedures>.
 
-Also consider citing
+Also consider citing:
 
-- L. Benfatto and O. Zanusso, *Gradient properties of φ³ in d = 6 − ε*,
-  [arXiv:2507.20761](https://arxiv.org/abs/2507.20761)
-  
-for the two- and three-loop results this atlas is checked against, and for the gradient-flow
-conditions and υ at three loops.
+- J. A. Gracey, I. Jack and C. Poole, *The a-function in six dimensions*, [arXiv:1507.02174](https://arxiv.org/abs/1507.02174), for υ at three loops and for the gradient-flow conditions at two and three loops.
+- L. Benfatto and O. Zanusso, *Gradient properties of φ³ in d = 6 − ε*, [arXiv:2507.20761](https://arxiv.org/abs/2507.20761), for the additional condition in d = 6 − ε and for the two- and three-loop results this atlas is checked against.
 
 No HyperlogProcedures code is redistributed here. The package is offered under
 GPL-3.0 on its repository (the 0.8 distribution itself ships no licence text); the
@@ -336,10 +332,10 @@ inlined data. The page is otherwise self-contained — all data is inlined as JS
 loads only [d3](https://d3js.org/) 7.9.0 from cdnjs (ISC licence) and two families from
 Google Fonts.
 
-It is about 38 MB uncompressed, 4.3 MB over the wire.
+It is about 38 MB uncompressed, 4.7 MB over the wire.
 
 The conditions page is built the same way, with the conditions inlined: 5.7 MB uncompressed,
-1.2 MB over the wire. The atlas page fetches [`phi3_gradient.json`](phi3_gradient.json)
+1.3 MB over the wire. The atlas page fetches [`phi3_gradient.json`](phi3_gradient.json)
 only when it first shows a coefficient's conditions.
 
 ## Licence
