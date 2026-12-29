@@ -99,6 +99,19 @@ NOTE = (
     'pole.  For a propagator a subgraph whose contraction leaves a scaleless '
     'graph does not count, so the lowest-order propagator structure is '
     'primitive and no other is.  '
+    'mass_terms holds the terms of the mass anomalous dimension gamma_m2, defined by '
+    'm2_0 = m2 + poles and mu dm2_ij/dmu = (gamma_m2)_ij,kl m2_kl.  The dummy-field method '
+    'reads them off beta: one leg of a vertex structure goes, and its vertex becomes m2_ab.  A leg '
+    'that carries a self-energy gives no term.  A term keeps the coefficients of its structure, beta in '
+    'gamma_m2 and Z_lambda in the poles, so they are not repeated there.  vertex is the vertex that '
+    'becomes m2, and ext the two external vertices that stay, leg i first.  In tensor, M is m2.  orbit is '
+    '1 if the tensor is symmetric under exchanging i and j, else 2, and the coefficient multiplies the sum '
+    'over the orbit.  On is the percolation factor of one term for m2_ab proportional to delta_ab, and '
+    'On_traceless that for a symmetric traceless m2_ab with lambda_abc m2_bc = 0.  For '
+    'm2_ab = lambda_abc w_c the factor is the On of the structure.  A term contributes '
+    'coefficient*orbit*On.  At a fixed point the quadratic operators have the dimensions d - 2 + '
+    'eigenvalues of gamma_m2.  The operators lambda_ijk phi_j phi_k are redundant by the equation of motion, '
+    'so gamma_m2 gives them the dimension d - Delta_phi, not Delta_phi + 2.  '
     'upsilon is given for the 2422 asymmetric 1PI propagator structures at three to '
     'six loops: their coefficient upsilon^(L)_m in the antisymmetric upsilon_ij of the '
     'gradient-flow vector field, B_ijk = beta_ijk - (upsilon_im g_mjk + perms), '
@@ -120,6 +133,9 @@ NOTE = (
     'g = i*lambda every L-loop coefficient of beta, gamma and upsilon is (-1)^L times '
     'the one given here.')
 
+TERMS_CREDIT = ('The terms of the mass anomalous dimension were derived from beta by the dummy-field method '
+                'and checked by Claude Opus 5.6.')
+
 # The page's record of upsilon -> the keys of the export.
 UPSILON = {'value': 'upsilon', 'value_z': 'upsilon_z', 'dZ': 'upsilon_dZ'}
 UPSILON_POLES = ('labels', 'orders', 'rows')
@@ -133,6 +149,28 @@ def extract_data(html):
     if not m:
         raise SystemExit('no inlined data block found; update build.py')
     return json.loads(m.group(1))
+
+
+def percolation(coefficients, L):
+    """A percolation factor from its coefficients at n^{3L}, ..., n^{2L}, written as On is."""
+    text = ' '.join(('- ' if c < 0 else '+ ') + (f'{abs(c)}*' if abs(c) > 1 else '') + f'n**{3*L - k}'
+                    for k, c in enumerate(coefficients) if c)
+    return text.replace('- ', '-', 1) if text[0] == '-' else text[2:]
+
+
+def mass_terms(e):
+    """The terms of a structure in gamma_m2.  The page holds each as [leg, orbit, two percolation factors] and
+    derives the rest from the structure: the leg goes, and its vertex becomes m2."""
+    terms = []
+    for leg, orbit, singlet, traceless in e['mass']:
+        gone, letter = e['ext'][leg], 'ijk'[leg]
+        factors = [f.replace('L', 'M').replace(letter, '') if letter in f else f for f in e['tensor'].split()]
+        terms.append({
+            'vertex': next(a if b == gone else b for a, b in e['edges'] if gone in (a, b)),
+            'ext': [x for x in e['ext'] if x != gone],
+            'tensor': ' '.join(factors).translate(str.maketrans('ijk'.replace(letter, ''), 'ij')),
+            'orbit': orbit, 'On': percolation(singlet, e['L']), 'On_traceless': percolation(traceless, e['L'])})
+    return terms
 
 
 def export(data, out):
@@ -156,6 +194,7 @@ def export(data, out):
                 'Structures and coefficients extracted from HyperlogProcedures and '
                 'recomputed by tensorial minimal subtraction with Claude Fable 5.1.  '
                 'All values are in minimal subtraction (MS-bar).',
+            'mass_terms': TERMS_CREDIT,
             'licence': 'CC BY 4.0',
         },
         'loops': sorted(by_loop),
@@ -164,12 +203,14 @@ def export(data, out):
             'four_point': sum(1 for e in data if e['kind'] == '4'),
             'two_point': sum(1 for e in data if e['kind'] == '2'),
             'by_loop': {str(k): by_loop[k] for k in sorted(by_loop)},
+            'mass_terms': sum(len(e.get('mass', ())) for e in data),
             'upsilon': sum(1 for e in data if 'ups' in e),
         },
         'structures': [{k: e[k] for k in META if k in e} for e in data],
     }
     for src, name in list(FOUR_POINT.items()) + list(TWO_POINT.items()):
         doc[name] = {str(e['id']): e[src] for e in data if src in e}
+    doc['mass_terms'] = {str(e['id']): mass_terms(e) for e in data if 'mass' in e}
     doc['upsilon_index'] = {str(e['id']): e['ups']['index'] for e in data if 'ups' in e}
     for src, name in UPSILON.items():
         doc[name] = {str(e['id']): e['ups'][src] for e in data if src in e.get('ups', ())}
@@ -178,7 +219,7 @@ def export(data, out):
     if doc['upsilon_index']:
         doc['source']['upsilon_calculation'] = UPSILON_CREDIT
     with open(out, 'w') as fh:
-        # compact rather than indented: 35208 structures, and indenting adds 22 MB
+        # compact rather than indented: 35208 structures, and indenting adds 26 MB
         json.dump(doc, fh, separators=(',', ':'))
     return doc
 
@@ -264,7 +305,8 @@ def credit(n_structures, mb):
         "O. Schnetz's <a href=\"https://github.com/oliverschnetz/HyperlogProcedures\">"
         'HyperlogProcedures</a> 0.8; the structures and their β and γ coefficients '
         'were extracted and recomputed by tensorial minimal subtraction (MS-bar) with '
-        'Claude Fable 5.1. The calculation of υ, with the marked pole tables, was performed by '
+        'Claude Fable 5.1. The terms of γ<sub>m²</sub> were derived and checked by Claude Opus 5.6. '
+        'The calculation of υ, with the marked pole tables, was performed by '
         'Claude Opus 5.5 at three and four loops, by Claude Opus 5.5 and Claude Opus 5.6 at five '
         'loops, and by Claude Opus 5.6 at six loops. '
         f'The full set of {n_structures} structures is available as '

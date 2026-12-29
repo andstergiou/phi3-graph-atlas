@@ -1,7 +1,7 @@
 # φ³ Graph Atlas
 
 An interactive atlas of the tensor structures of the multiscalar φ³ beta function
-β<sub>ijk</sub>, the anomalous dimension (γ<sub>φ</sub>)<sub>ij</sub> and the antisymmetric
+β<sub>ijk</sub>, the anomalous dimension (γ<sub>φ</sub>)<sub>ij</sub>, the mass anomalous dimension (γ<sub>m²</sub>)<sub>ij,kl</sub> and the antisymmetric
 υ<sub>ij</sub> of the gradient-flow vector field in d = 6 − ε, through six loops, in minimal
 subtraction (MS-bar).
 
@@ -24,6 +24,7 @@ and comes with
 - the symmetry factor S = 1/|Aut|, and |stab| and orbit, which say how the tensor behaves
   under permuting its external indices,
 - whether the graph is primitive,
+- for 30744 of the vertex structures, the terms they give in the mass anomalous dimension γ<sub>m²</sub>,
 - for the 2422 asymmetric 1PI propagator structures at three to six loops, their coefficient in υ, with the marked pole tables at three to five loops,
 - for every β and υ coefficient through five loops, the gradient-flow conditions it enters,
 - a TikZ export of the drawing exactly as it appears on screen.
@@ -93,9 +94,9 @@ loop order it gives the reduced β and γ<sub>φ</sub>. `gamma_phi_On` in the ex
 this contribution for each propagator structure.
 
 Every anomalous-dimension structure is marked **symmetric** or **asymmetric**, according to
-whether its graph is unchanged under exchanging the two external legs. Under **γ only** a
+whether its graph is unchanged under exchanging the two external legs. Under **γ<sub>φ</sub> only** a
 second row branches from it, arrows fanning out to all · symmetric · asymmetric; it opens on
-all each time γ only is chosen. Of the 4229 propagator structures 818 are symmetric and 3411 asymmetric; asymmetric
+all each time γ<sub>φ</sub> only is chosen. Of the 4229 propagator structures 818 are symmetric and 3411 asymmetric; asymmetric
 ones first appear at three loops (3 of 12), and at six loops they outnumber the symmetric
 3076 to 636. The registry is unoriented, so an asymmetric graph appears once and stands for
 both orientations.
@@ -108,7 +109,7 @@ paste into a paper.
 On a phone the page becomes a single scrolling column — the list, then the graph, then its
 details — with the conventions and sources behind a toggle. Tapping a structure brings its
 graph into view, and the TeX buttons stay visible since there is no hover. This atlas is the
-heavier of the two, a 4.7 MB download that holds about 80 MB in memory once loaded.
+heavier of the two, a 5.1 MB download that holds about 90 MB in memory once loaded.
 
 The graph drawings are editable: drag a vertex to place it (it stays pinned), drag a
 handle to curve a line, and the layout you arrive at is kept in the browser per
@@ -118,13 +119,27 @@ its name in the gradient conditions, or by `u5_23`, and all the structures with 
 Individual structures are addressable:
 `…/#L6-27`.
 
+## The mass anomalous dimension
+
+The vertex structures also give the mass anomalous dimension γ<sub>m²</sub>, defined by m²<sub>0</sub> = m² + Z-poles and μ dm²<sub>ij</sub>/dμ = (γ<sub>m²</sub>)<sub>ij,kl</sub> m²<sub>kl</sub>. It follows from β by the [dummy-field method](https://arxiv.org/abs/hep-ph/9311340). Add a field σ whose only coupling is λ<sub>ijσ</sub> = m²<sub>ij</sub>, and work to first order in it. For constant σ this coupling is a mass term, so β<sub>ijσ</sub> gives the running of m²<sub>ij</sub>. In a term of β<sub>ijk</sub> the leg k goes away. Its vertex becomes m²<sub>ab</sub>, and nothing else changes.
+
+A mass term therefore has the coefficient β of its structure, and Z<sub>λ</sub> in the Z-poles of m². The atlas does not repeat these coefficients. V1.1 gives λ<sub>iab</sub>λ<sub>jac</sub>m²<sub>bc</sub> with β = 1, and D1.2 gives m²<sub>ia</sub>λ<sub>abc</sub>λ<sub>jbc</sub> + (i ↔ j) with β = −1/12. A leg that carries a self-energy gives no term. Such a graph only mixes the kinetic terms of φ and σ, and σ is constant.
+
+Of the 30979 vertex structures 30744 give terms. The other 235 have a self-energy on every leg, and their β is zero. Every structure with β ≠ 0 gives a term, so **β only** with **non-factorisable only** lists exactly the 20118 structures that contribute to γ<sub>m²</sub>. Legs that give the same tensor, up to i ↔ j, make one term. There are 61352 terms, and no two are the same: 2, 10, 64, 519, 4999 and 55758 at L = 1…6. The 46382 terms with β ≠ 0 make up γ<sub>m²</sub>: 2, 7, 45, 367, 3655 and 42306. The rest enter only the Z-poles of m².
+
+The details pane gives the tensor of each term and two percolation factors. One is for m²<sub>ab</sub> ∝ δ<sub>ab</sub> (singlet), the other for a symmetric traceless m²<sub>ab</sub> with λ<sub>abc</sub>m²<sub>bc</sub> = 0. Both are the factors of a single term. The term contributes coefficient × factor, or twice that if it comes with (i ↔ j). V1.1 gives n²(n − 2) and −n². At n = 1, percolation, the two factors agree for every term. The remaining quadratic operators of the Potts theory are λ<sub>abc</sub>φ<sub>b</sub>φ<sub>c</sub>. Their factor is the percolation factor of the structure, so it is not listed. Hovering a term shows its graph: an orange square marks m², and one leg disappears. Clicking the term keeps the graph, and the TikZ export then draws it.
+
+At a fixed point the quadratic operators have the dimensions d − 2 + γ, with γ the eigenvalues of γ<sub>m²</sub>. The operators λ<sub>ijk</sub>φ<sub>j</sub>φ<sub>k</sub> are special. The equation of motion makes them redundant, so γ<sub>m²</sub> gives them the dimension d − Δ<sub>φ</sub>. As local operators they are proportional to ∂²φ<sub>i</sub> and have the dimension Δ<sub>φ</sub> + 2. No other quadratic operator is affected.
+
+At every loop order the singlet contributions add up to Schnetz's γ<sub>m</sub>, for general n. That γ<sub>m</sub> is defined with the opposite sign. The contributions of λ<sub>abc</sub>φ<sub>b</sub>φ<sub>c</sub> add up to β/λ − γ<sub>φ</sub> with Schnetz's β and γ<sub>φ</sub>. In the O(N) theory of N fields φ<sub>i</sub> and a singlet χ, with the couplings χφ<sub>i</sub>φ<sub>i</sub> and χ³, the operators φ<sub>i</sub>φ<sub>i</sub> and χ² mix. The terms reproduce their mixing matrix in [arXiv:2101.10018](https://arxiv.org/abs/2101.10018) through five loops, up to the (−1)<sup>L</sup> of the usual coupling. At n = 1 the singlet gives 1/ν = 2 − γ of percolation, in agreement with [arXiv:2103.16224](https://arxiv.org/abs/2103.16224) through order ε⁵. For the singlet and the traceless m² of the Potts theory, the Z-poles satisfy the RG pole equations through six loops.
+
 ## The antisymmetric υ
 
 The 2422 asymmetric 1PI propagator structures at three, four, five and six loops (1, 18, 197
 and 2206) carry υ<sup>(L)</sup><sub>m</sub>. This is their coefficient in the antisymmetric
 υ<sub>ij</sub> of the gradient-flow vector field
 B<sub>ijk</sub> = β<sub>ijk</sub> − (υ<sub>im</sub>λ<sub>mjk</sub> + permutations). The
-asymmetric chains carry none, so **γ only** → **asymmetric** with **non-factorisable only** lists
+asymmetric chains carry none, so **γ<sub>φ</sub> only** → **asymmetric** with **non-factorisable only** lists
 exactly these 2422.
 
 A structure enters as υ<sub>ij</sub> = υ<sup>(L)</sup><sub>m</sub> (G<sub>ji</sub> − G<sub>ij</sub>) + …,
@@ -213,7 +228,7 @@ structures and all 2 + 9 propagator structures.
 
 ## The data
 
-The whole set is in [`phi3_atlas.json`](phi3_atlas.json) — 38.0 MB, 3.9 MB gzipped —
+The whole set is in [`phi3_atlas.json`](phi3_atlas.json) — 56.0 MB, 4.8 MB gzipped —
 served next to the page, so it can be fetched directly:
 
 ```
@@ -228,6 +243,7 @@ It holds all loop orders in one document:
 | `loops`, `counts` | 1…6, and the structure counts per loop order |
 | `structures` | one record each: `id`, `L`, `kind`, `num`, `edges`, `ext`, `stab`, `orbit`, `aut`, `prim`, `On`, `tensor`, `graph`, `onepi`, `vr`, `fac`, `sym`, `comp` |
 | `beta`, `beta_z`, `Z_lambda` | vertex-structure expressions, keyed by structure id |
+| `mass_terms` | the terms of γ<sub>m²</sub>, a list for each vertex structure that gives any, keyed by structure id |
 | `Zphi_minus_half`, `gamma_phi`, `gamma_phi_On` | propagator-structure expressions, keyed by structure id (`gamma_phi_On`: both orientations, percolation factor included) |
 | `upsilon_index` | for the 2422 structures that carry υ: the m of υ<sup>(L)</sup><sub>m</sub> |
 | `upsilon`, `upsilon_z` | υ<sup>(L)</sup><sub>m</sub> in the f-alphabet and in zeta notation, keyed by structure id |
@@ -241,7 +257,9 @@ orders and is the registry number the atlas displays. Two reducibility flags tra
 `[s for s in d['structures'] if not s['fac']]`. Propagator structures
 also carry `sym`, true when the graph is symmetric under exchanging its two external legs. Every structure carries `aut`,
 the |Aut| above (its symmetry factor is `1/aut`), and `prim`, the primitive flag. The file is written compact rather than
-indented — at this size indenting would add 22 MB — but it parses identically.
+indented — at this size indenting would add 26 MB — but it parses identically.
+
+Each term in `mass_terms` has `vertex` (the registry vertex that becomes m²), `ext` (the two external vertices that stay, leg i first), `tensor` (with `M^{ab}` for m²<sub>ab</sub>), `orbit` (2 if it comes with i ↔ j, else 1), and the percolation factors `On` (singlet) and `On_traceless`. Its coefficient is `beta` of the same id.
 
 Each entry of `upsilon_poles` has `labels` (registry vertex → number in the table), `orders`
 (the pole orders, highest first) and `rows`. A row `[a, v, z^[orders[0]], …, z^[1]]` holds the
@@ -265,6 +283,9 @@ import json, sympy
 d = json.load(open('phi3_atlas.json'))
 v11 = next(s for s in d['structures'] if s['num'] == 'V1.1')
 print(d['beta'][str(v11['id'])])                  # 1, the one-loop triangle
+for t in d['mass_terms'][str(v11['id'])]:
+    print(t['tensor'], '|', t['On'], '|', t['On_traceless'])
+# L^{iab} L^{jac} M^{bc} | n**3 - 2*n**2 | -n**2
 print(sympy.sympify(d['gamma_phi_On']['14524']))  # S1.1 reduced, in n: -n**2*(n - 2)/12
 print(d['upsilon']['14531'])                      # -137/10368, upsilon^(3)_1 of S3.5
 g = json.load(open('phi3_gradient.json'))
@@ -303,6 +324,8 @@ extracted by **Claude Fable 5.1** with an independent Python implementation of t
 formula, and checked against Schnetz's published results. The integrals behind β and γ were
 not recomputed by AI.
 
+The terms of the mass anomalous dimension were derived and checked by **Claude Opus 5.6**.
+
 The calculation of υ, with its marked pole tables, was performed by **Claude Opus 5.5** at three and four loops, by **Claude Opus 5.5** and **Claude Opus 5.6** at five loops, and by **Claude Opus 5.6** at six loops. The integrals were evaluated with the `TwoPoint` procedure of HyperlogProcedures or taken from Schnetz's published list of φ³ two- and three-point functions. Where `TwoPoint` fails, exact reductions with integration by parts replace them. The gradient-flow conditions were derived by **Claude Opus 5.5** and checked by **Claude Opus 5.5** and **Claude Opus 5.6**. The checks are an independent order-by-order solution of the gradient equation, a comparison with the published conditions at two and three loops, and a test with the MS-bar β and υ.
 
 If you use this atlas, please cite Schnetz's work alongside it:
@@ -331,7 +354,7 @@ inlined data. The page is otherwise self-contained — all data is inlined as JS
 loads only [d3](https://d3js.org/) 7.9.0 from cdnjs (ISC licence) and two families from
 Google Fonts.
 
-It is about 38 MB uncompressed, 4.7 MB over the wire.
+It is about 42 MB uncompressed, 5.1 MB over the wire.
 
 The conditions page is built the same way, with the conditions inlined: 5.7 MB uncompressed,
 1.3 MB over the wire. The atlas page fetches [`phi3_gradient.json`](phi3_gradient.json)
