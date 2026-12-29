@@ -35,6 +35,7 @@ header h1{font-family:var(--serif);font-weight:400;font-size:22px;margin:0;lette
 .prov a{color:var(--accent-ink)}
 .dl{font:500 13px var(--sans);padding:5px 11px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink);text-decoration:none;white-space:nowrap}
 .dl:hover{border-color:var(--accent);color:var(--accent-ink)}
+header .conv{flex:1 1 640px}   /* narrows a little to stay beside the title */
 .hat{position:relative;display:inline-block}
 .hat::after{content:"\02C6";position:absolute;left:0;right:0;top:-.18em;text-align:center;line-height:1;pointer-events:none}   /* a spacing circumflex, which the fonts do carry */
 header h1 small{font-family:var(--sans);font-size:12px;color:var(--muted);margin-left:10px;letter-spacing:.04em;text-transform:uppercase}
@@ -60,6 +61,7 @@ header input{font:14px var(--sans);padding:6px 10px;border:1px solid var(--line)
 :root[data-theme="dark"] .kinds button[aria-pressed="true"]{color:#0F1E20}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kinds button[aria-pressed="true"]{color:#0F1E20}}
 .kinds .sym{font-family:var(--serif);font-size:15px}
+.kinds sub{line-height:0}
 .count .sym{text-transform:none;font-family:var(--serif);font-size:13px;letter-spacing:0}
 .irr{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);white-space:nowrap;cursor:pointer}
 .irr input{width:auto;padding:0;border:0;background:none;accent-color:var(--accent);cursor:pointer}
@@ -99,6 +101,7 @@ svg#canvas .ring{fill:none;stroke:var(--accent);stroke-width:2px;display:none;po
 svg#canvas g.src .ring{display:inline}
 svg#canvas .mk{fill:var(--mark);stroke:var(--bg);stroke-width:1.5px;display:none}
 svg#canvas g.marked .mk{display:inline}
+svg#canvas .lost{display:none}                       /* a mass term lacks two legs of its structure */
 svg#canvas{min-height:240px}                         /* an open pole table leaves the drawing this much */
 .poles{flex:0 1 auto;min-height:0;max-height:50%;overflow:auto;border-top:1px solid var(--line);background:var(--panel);padding:10px 14px 12px}
 .poles thead th{position:sticky;top:-10px;background:var(--panel)}
@@ -127,8 +130,12 @@ svg#canvas{min-height:240px}                         /* an open pole table leave
 .navlink:hover{background:var(--accent);color:#fff}
 :root[data-theme="dark"] .navlink:hover{color:#0F1E20}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .navlink:hover{color:#0F1E20}}
+.details .mass{font-size:12.5px;line-height:1.55;color:var(--muted)}
+.details .mass dl{margin:6px -8px 0;padding:6px 8px;border-radius:4px;color:var(--ink);cursor:pointer}
+.details .mass dl:hover{background:var(--bg)}
+.details .mass dl.on{background:var(--accent-soft)}
 .details .grad{font-size:12.5px;line-height:1.55}
-.details .grad h3{font:500 11px var(--sans);letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.details .grad h3,.details .mass h3{font:500 11px var(--sans);letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
 .details .grad a{color:var(--accent-ink)}
 .details .grad .muted{color:var(--muted)}
 .details .grad table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0 4px}
@@ -338,7 +345,7 @@ function tex(src){
   }
   return expr().trim();
 }
-function texTensor(t){ return String(t).replace(/L\^\{([a-z0-9?]+)\}/g, '\\lambda_{$1}').trim(); }
+function texTensor(t){ return String(t).replace(/L\^\{([a-z0-9?]+)\}/g, '\\lambda_{$1}').replace(/M\^\{([a-z0-9?]+)\}/g, 'm^2_{$1}').trim(); }
 const esc = t => String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 function copyable(raw, disp, cls, how, lhs){      // lhs: a LaTeX left-hand side put before the copied expression
   return '<dd class="' + cls + ' copyable" data-raw="' + esc(raw) + '"' + (how ? ' data-how="'+how+'"' : '')
@@ -355,7 +362,7 @@ function pretty(s){
   t = t.replace(/\bI\b/g,'i');
   return t;
 }
-function tensor(s){ return s.replace(/L\^\{([a-z0-9?]+)\}/g,'λ<sub>$1</sub>'); }
+function tensor(s){ return s.replace(/L\^\{([a-z0-9?]+)\}/g,'λ<sub>$1</sub>').replace(/M\^\{([a-z0-9?]+)\}/g,'m²<sub>$1</sub>'); }
 const G = t => '<span class="sym">'+t+'</span>';   // Greek inside a small-caps label
 const symf = s => s.aut === 1 ? '1' : '1/' + s.aut;                 // symmetry factor
 const NPT = 3 === 3 ? 'three-point' : 'four-point';          // the vertex structures
@@ -386,7 +393,7 @@ function renderTabs(){ [...tabs.children].forEach((b,i)=>b.setAttribute('aria-pr
 function upsKeys(s){ const l = s.L, m = s.ups.index; return 'Y'+l+'.'+m+' '+['u','υ'].map(c => c+l+'_'+m+' '+c+'('+l+')_'+m).join(' ')+' upsilon antisymmetric'; }
 const TAB = s => !!(s.ups && s.ups.rows);          // the structure has marked pole tables
 function matches(s){
-  if (kindOnly && s.kind !== kindOnly) return false;
+  if (kindOnly === 'm' ? !s.mass : kindOnly && s.kind !== kindOnly) return false;
   if (kindOnly === '2' && symOnly && (s.sym ? 'sym' : 'asym') !== symOnly) return false;
   if (irrOnly && s.fac) return false;
   if (primOnly && !s.prim) return false;
@@ -404,7 +411,7 @@ const spacer = document.createElement('div'); spacer.className = 'spacer'; listE
 function renderList(){
   ITEMS = byL[L].filter(matches);
   $('count').innerHTML = ITEMS.length + ' of ' + byL[L].length + ' structures at ' + L + (L===1?' loop':' loops')
-    + (kindOnly ? ' · '+G(kindOnly==='4'?'β':'γ<sub>φ</sub>')+' only' : '')
+    + (kindOnly ? ' · '+G({4:'β', 2:'γ<sub>φ</sub>', m:'γ<sub>m²</sub>'}[kindOnly])+' only' : '')
     + (kindOnly==='2' && symOnly ? ' · '+(symOnly==='sym'?'symmetric':'asymmetric') : '') + (irrOnly?' · non-factorisable only':'') + (primOnly?' · primitive only':'');
   spacer.style.height = (ITEMS.length*ROW) + 'px';
   listEl.scrollTop = 0;
@@ -427,11 +434,12 @@ function renderWindow(){
     const s = ITEMS[i];
     const li = document.createElement('li'); li.setAttribute('role','option'); li.dataset.id = s.id; li.style.top = (i*ROW) + 'px';
     li.innerHTML = rowHTML(s);
-    li.onclick = ()=>{ select(s); if (NARROW.matches) document.querySelector('.stage').scrollIntoView({behavior: REDUCED ? 'auto' : 'smooth', block: 'start'}); };
+    li.onclick = ()=>{ select(s); toGraph(); };
     spacer.appendChild(li);
   }
   markSelected();
 }
+function toGraph(){ if (NARROW.matches) document.querySelector('.stage').scrollIntoView({behavior: REDUCED ? 'auto' : 'smooth', block: 'start'}); }   // in the single column, bring the drawing into view
 listEl.addEventListener('scroll', renderWindow);
 window.addEventListener('resize', renderWindow);
 function markSelected(){ for (const li of spacer.children) li.setAttribute('aria-selected', current && Number(li.dataset.id)===current.id && current.L===L); }
@@ -505,7 +513,7 @@ $('list').addEventListener('keydown', e => {
 
 // ---- graph model ----
 let nodes = [], links = [], sim = null, svg = d3.select('#canvas'), g = null;
-let markHover = null, markPin = null;                         // the marked routing shown: {a, v} vertex ids, k its row
+let markHover = null, markPin = null;                         // the mark shown, k its row: a routing {a, v} of vertex ids, or a mass term {v, stay, tensor}
 let polesOpen = store.get('rgview:poles') !== false;          // the marked pole tables, open unless closed before
 function key(s){ return 'rgview:L'+s.L+':'+s.id; }
 function build(s){
@@ -633,12 +641,25 @@ function select(s){
 const upsName = s => 'υ<sup>('+s.L+')</sup><sub>'+s.ups.index+'</sub>';
 const upsTex = s => '\\upsilon^{('+s.L+')}_{'+s.ups.index+'}';
 const dzExpr = z => z.map((x, k) => x === '0' ? '' : '('+x+')/epsilon'+(z.length-k > 1 ? '**'+(z.length-k) : '')).filter(x => x).join(' + ') || '0';
+const lost = (m, n) => !!(m && m.stay) && n.ext && !m.stay.includes(n.id);           // the legs that a mass term does not have
+const legName = (m, n) => m && m.stay && !lost(m, n) ? EXT[m.stay.indexOf(n.id)] : n.label;
+function markable(el, m){                          // hovering shows the mark, a click keeps it
+  el.onmouseenter = ()=>{ markHover = m; applyMarks(); };
+  el.onmouseleave = ()=>{ markHover = null; applyMarks(); };
+  el.onclick = e => {
+    if (e.target.closest('.tex')) return;
+    markPin = markPin && markPin.k === m.k ? null : m; applyMarks();
+    if (markPin && m.stay) toGraph();              // the mass terms are in the details, away from the drawing
+  };
+}
 function applyMarks(){
   if (!g) return;
   const m = markPin || markHover, on = n => !!m && (n.id === m.a || n.id === m.v);
-  g.selectAll('g.node').classed('src', n => !!m && n.id === m.a).classed('marked', n => !!m && n.id === m.v);
+  g.selectAll('g.node').classed('src', n => !!m && n.id === m.a).classed('marked', n => !!m && n.id === m.v).classed('lost', n => lost(m, n));
+  g.selectAll('path.edge, circle.handle').classed('lost', ln => lost(m, ln.source) || lost(m, ln.target));
+  g.selectAll('text.extlabel').text(n => legName(m, n));
   g.selectAll('text.vlabel').style('display', n => $('vlabels').checked || on(n) ? null : 'none');
-  $('poles').querySelectorAll('tbody tr').forEach(tr => tr.classList.toggle('on', !!markPin && +tr.dataset.k === markPin.k));
+  document.querySelectorAll('#poles tbody tr, #details .mass dl').forEach(el => el.classList.toggle('on', !!markPin && +el.dataset.k === markPin.k));
 }
 function renderPoles(s){
   const P = $('poles');
@@ -661,10 +682,8 @@ function renderPoles(s){
     + '</tbody></table>';
   P.hidden = false;
   P.querySelectorAll('tbody tr').forEach(tr => {
-    const k = +tr.dataset.k, m = {a: id[U.rows[k][0]], v: id[U.rows[k][1]], k};
-    tr.onmouseenter = ()=>{ markHover = m; applyMarks(); };
-    tr.onmouseleave = ()=>{ markHover = null; applyMarks(); };
-    tr.onclick = ()=>{ markPin = markPin && markPin.k === k ? null : m; applyMarks(); };
+    const k = +tr.dataset.k;
+    markable(tr, {a: id[U.rows[k][0]], v: id[U.rows[k][1]], k});
   });
   $('polestex').onclick = ()=>{ const t = polesTex(s); if ($('out')) $('out').value = t; copy(t, 'Table copied as LaTeX'); };
   $('polesclose').onclick = ()=> setPoles(false);
@@ -718,13 +737,33 @@ function details(s){
     + 'B<sub>ijk</sub> = β<sub>ijk</sub> − (υ<sub>im</sub>λ<sub>mjk</sub> + perms) as υ<sub>ij</sub> = '+upsName(s)+' (G<sub>ji</sub> − G<sub>ij</sub>) + …, '
     + 'with G<sub>ij</sub> the tensor above. υ is defined as in the φ⁴ atlas, in the coupling of this one; at three loops <a href="https://arxiv.org/abs/1507.02174">arXiv:1507.02174</a> found it from the gradient-flow conditions.'
     + (TAB(s) ? '<button type="button" id="poles-toggle" aria-expanded="'+polesOpen+'">'+(polesOpen ? 'Hide' : 'Show')+' marked poles</button>' : '') + '</div>');
+  if (s.mass) h.push(massBlock(s));
   if (gradOf(s)) h.push('<div class="grad" id="grad"></div>');
   h.push('<div class="export"><div class="row"><button id="tikz">TikZ of this drawing</button><button id="svgcopy">Copy SVG</button></div><textarea id="out" readonly aria-label="export" placeholder="TikZ or SVG source appears here; select all and copy"></textarea></div>');
   $('details').innerHTML = h.join('');
+  $('details').querySelectorAll('.mass dl').forEach(dl => {
+    const k = +dl.dataset.k, t = s.mass[k];
+    markable(dl, {v: t.vertex, stay: t.ext, tensor: t.tensor, k});
+  });
   if (gradOf(s)) gradBlock(s);
   $('tikz').onclick = ()=>{ $('out').value = tikz(s); copy($('out').value, 'TikZ copied'); };
   if (TAB(s)) $('poles-toggle').onclick = ()=> setPoles(!polesOpen);
   $('svgcopy').onclick = ()=>{ $('out').value = svgSource(); copy($('out').value, 'SVG copied'); };
+}
+// ---- the terms of the mass anomalous dimension: the structure with m^2 on a vertex that carries two legs ----
+function massBlock(s){
+  const two = s.mass.length > 1, terms = two ? 'two terms' : 'a term';
+  return '<div class="mass"><h3>Mass anomalous dimension</h3>With k and l on one vertex, that vertex becomes m²<sub>ab</sub>. '
+    + (s.beta === '0' ? 'Since β is zero, this adds '+terms+' only to the Z-poles of m², with the coefficient Z<sub>λ</sub> above.'
+      : 'This gives '+terms+' of (γ<sub>m²</sub>)<sub>ij,kl</sub> m²<sub>kl</sub>, '+(two ? 'both ' : '')+'with the coefficient β above, and Z<sub>λ</sub> in the Z-poles of m².')
+    + ' Hover '+(two ? 'a term' : 'the term')+' to see its graph, and click to keep it.'
+    + s.mass.map((t, k) => {
+      const flip = t.orbit === 2, on = '; it contributes '+(flip ? '2 × ' : '')+'coefficient × this value / 3^'+s.L;
+      return '<dl data-k="'+k+'"><dt>'+G('m²')+' at vertex '+nodes.find(n => n.id === t.vertex).n+'</dt>'
+        + copyable(t.tensor+(flip ? ' + (i \\leftrightarrow j)' : ''), tensor(t.tensor)+(flip ? ' + (i&nbsp;↔&nbsp;j)' : ''), 'mono', 'tensor')
+        + '<dt title="The O(N) value of one term for m²_ab proportional to δ_ab'+on+'">O(N) singlet</dt>'+copyable(gfRaw(t.On), prettyN(t.On), 'math')
+        + '<dt title="The O(N) value of one term for a symmetric traceless m²_ab'+on+'">O(N) traceless</dt>'+copyable(gfRaw(t.On_traceless), prettyN(t.On_traceless), 'math')+'</dl>';
+    }).join('')+'</div>';
 }
 // ---- gradient-flow conditions: phi4_gradient.json, fetched the first time a coefficient is shown ----
 const GRAD = true;
@@ -806,19 +845,22 @@ function copy(text, msg){
 }
 function tikz(s){
   const sc = 1/60;                                   // px -> cm
-  const cx = d3.mean(nodes, n=>n.x), cy = d3.mean(nodes, n=>n.y);
-  const P = n => [((n.x-cx)*sc).toFixed(2), (-(n.y-cy)*sc).toFixed(2)];
   const out = [], m = markPin || markHover, numbers = $('vlabels').checked;
+  const shown = nodes.filter(n => !lost(m, n));
+  const cx = d3.mean(shown, n=>n.x), cy = d3.mean(shown, n=>n.y);
+  const P = n => [((n.x-cx)*sc).toFixed(2), (-(n.y-cy)*sc).toFixed(2)];
   const label = n => numbers ? `,label={[font=\\scriptsize]above right:${n.n}}` : '';
   out.push('% '+s.num+' (registry #'+s.id+'): '+s.graph);
   out.push('% tensor '+s.tensor);
-  const src = m && nodes.find(n => n.id === m.a);
-  if (m) out.push('% marked routing of '+upsTex(s)+': p enters at vertex '+src.n+' and leaves at vertex '+nodes.find(n => n.id === m.v).n);
+  const src = m && nodes.find(n => n.id === m.a), mk = m && nodes.find(n => n.id === m.v);
+  if (src) out.push('% marked routing of '+upsTex(s)+': p enters at vertex '+src.n+' and leaves at vertex '+mk.n);
+  else if (m) out.push('% its mass term '+m.tensor+', with m^2 at vertex '+mk.n+', the square');
   out.push('\\begin{tikzpicture}[vertex/.style={circle,fill,inner sep=1.7pt},ext/.style={inner sep=1.5pt}'
-    + (m ? ',mark/.style={rectangle,fill=orange!80!black,inner sep=2.4pt},source/.style={circle,draw,thick,inner sep=3.4pt}' : '') + ']');
-  nodes.forEach(n => { const [x,y]=P(n); out.push(n.ext ? `  \\node[ext] (e${n.label}) at (${x},${y}) {$${n.label}$};` : `  \\node[${m && n.id === m.v ? 'mark' : 'vertex'}${label(n)}] (v${n.n}) at (${x},${y}) {};`); });
-  const ref = n => n.ext ? 'e'+n.label : 'v'+n.n;
+    + (m ? ',marked/.style={rectangle,fill=orange!80!black,inner sep=2.4pt}' : '') + (src ? ',source/.style={circle,draw,thick,inner sep=3.4pt}' : '') + ']');
+  shown.forEach(n => { const [x,y]=P(n), e=legName(m, n); out.push(n.ext ? `  \\node[ext] (e${e}) at (${x},${y}) {$${e}$};` : `  \\node[${m && n.id === m.v ? 'marked' : 'vertex'}${label(n)}] (v${n.n}) at (${x},${y}) {};`); });
+  const ref = n => n.ext ? 'e'+legName(m, n) : 'v'+n.n;
   for (const ln of links){
+    if (lost(m, ln.source) || lost(m, ln.target)) continue;
     const a = ln.source, b = ln.target;
     if (Math.abs(ln.bend) < 1){ out.push(`  \\draw (${ref(a)}) -- (${ref(b)});`); continue; }
     const d = Math.hypot(b.x-a.x, b.y-a.y)||1;
@@ -826,14 +868,14 @@ function tikz(s){
     let ang = Math.asin(Math.min(1, Math.abs(sag)/(0.2936*d)))*180/Math.PI;
     out.push(`  \\draw (${ref(a)}) to[bend ${sag>0?'left':'right'}=${ang.toFixed(0)}] (${ref(b)});`);
   }
-  if (m) out.push(`  \\node[source] at (v${src.n}) {};`);
+  if (src) out.push(`  \\node[source] at (v${src.n}) {};`);
   out.push('\\end{tikzpicture}');
   return out.join('\n');
 }
 function svgSource(){
   const el = svg.node().cloneNode(true);
   el.setAttribute('xmlns','http://www.w3.org/2000/svg');
-  el.querySelectorAll('.handle, g.node:not(.src) .ring, g.node:not(.marked) .mk').forEach(h=>h.remove());
+  el.querySelectorAll('.handle, .lost, g.node:not(.src) .ring, g.node:not(.marked) .mk').forEach(h=>h.remove());
   const cs = getComputedStyle(document.documentElement);
   const ink = cs.getPropertyValue('--graph').trim(), bg = cs.getPropertyValue('--bg').trim(), mu = cs.getPropertyValue('--graph-ext').trim();
   const ac = cs.getPropertyValue('--accent').trim(), mk = cs.getPropertyValue('--mark').trim();
