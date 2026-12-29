@@ -131,11 +131,10 @@ A structure enters as υ<sub>ij</sub> = υ<sup>(L)</sup><sub>m</sub> (G<sub>ji</
 with G<sub>ij</sub> the tensor shown and leg i on its first external vertex. The index m counts
 the structures of a loop order from 1 in the order of their atlas numbers. υ is defined as in
 the [φ⁴ atlas](https://andstergiou.github.io/phi4-graph-atlas/), in the coupling of this one.
-The calculation of υ uses the coupling of
-[arXiv:2507.20761](https://arxiv.org/abs/2507.20761), and there the coefficients are
-(−1)<sup>L</sup> times those shown here, like every other L-loop coefficient.
 
-All 2422 coefficients are computed from marked Feynman integrals. The three-loop one is υ<sup>(3)</sup><sub>1</sub> = −137/10368. [arXiv:1507.02174](https://arxiv.org/abs/1507.02174) found it from the gradient-flow conditions, and the marked integrals give the same value. Five coefficients vanish at five loops and 75 at six.
+In the usual coupling g = iλ, with the interaction g<sub>ijk</sub>φ<sub>i</sub>φ<sub>j</sub>φ<sub>k</sub>/3!, every L-loop coefficient of β, γ and υ is (−1)<sup>L</sup> times the one shown here. [arXiv:1507.02174](https://arxiv.org/abs/1507.02174) uses g, but υ enters its B with the opposite sign. At three loops the two signs cancel, so it has the same value −137/10368.
+
+All 2422 coefficients are computed from marked Feynman integrals. The three-loop one is υ<sup>(3)</sup><sub>1</sub> = −137/10368. [arXiv:1507.02174](https://arxiv.org/abs/1507.02174) found it from the gradient-flow conditions, and the marked integrals give the same value. [arXiv:2507.20761](https://arxiv.org/abs/2507.20761) also cites an unpublished draft by I. Jack and H. Osborn that determines it directly. Five coefficients vanish at five loops and 75 at six.
 
 A mark is an internal vertex v. Momentum p enters at an end a and leaves at v, and Z<sub>a,v</sub> = Σ<sub>r</sub> z<sup>[r]</sup><sub>a,v</sub>/ε<sup>r</sup> is the counterterm of this graph in minimal subtraction. Vertex 1 is the end of leg j and vertex 2L the end of leg i. The coefficient follows from the simple poles as υ = ¼ Σ<sub>v</sub>(z<sup>[1]</sup><sub>1,v</sub> − z<sup>[1]</sup><sub>2L,v</sub>). The quarter is the φ⁴ atlas's half times k = ½, the scaling of the bare coupling in λ<sub>0</sub> = μ<sup>ε/2</sup>(λ + …).
 
@@ -207,8 +206,8 @@ a₁ gives β<sub>L</sub> = L·a₁. The loop factor is absorbed into the real c
 λ<sub>iab</sub>λ<sub>jbc</sub>λ<sub>kca</sub> with coefficient 1 (V1.1), and
 γ<sub>φ</sub> = −(1/12) λ<sub>iab</sub>λ<sub>jab</sub> at one loop (S1.1).
 
-[arXiv:2507.20761](https://arxiv.org/abs/2507.20761) uses iλ instead, which is a
-relative (−1)<sup>L</sup>. With that taken into account, the two- and three-loop MS-bar
+[arXiv:2507.20761](https://arxiv.org/abs/2507.20761) uses the usual coupling g = iλ, which
+gives a relative (−1)<sup>L</sup>. With that taken into account, the two- and three-loop MS-bar
 values there agree with this atlas structure by structure — all 3 + 17 vertex
 structures and all 2 + 9 propagator structures.
 
@@ -304,7 +303,7 @@ extracted by **Claude Fable 5.1** with an independent Python implementation of t
 formula, and checked against Schnetz's published results. The integrals behind β and γ were
 not recomputed by AI.
 
-The calculation of υ, with its marked pole tables, was performed by **Claude Opus 5.5** at three and four loops and by **Claude Opus 5.6** at five and six loops. The integrals were evaluated with the `TwoPoint` procedure of HyperlogProcedures or taken from Schnetz's published list of φ³ two- and three-point functions. Where `TwoPoint` fails, exact reductions with integration by parts replace them. The gradient-flow conditions were derived and checked by **Claude Opus 5.5**, with an independent order-by-order solution of the gradient equation.
+The calculation of υ, with its marked pole tables, was performed by **Claude Opus 5.5** at three and four loops, by **Claude Opus 5.5** and **Claude Opus 5.6** at five loops, and by **Claude Opus 5.6** at six loops. The integrals were evaluated with the `TwoPoint` procedure of HyperlogProcedures or taken from Schnetz's published list of φ³ two- and three-point functions. Where `TwoPoint` fails, exact reductions with integration by parts replace them. The gradient-flow conditions were derived by **Claude Opus 5.5** and checked by **Claude Opus 5.5** and **Claude Opus 5.6**. The checks are an independent order-by-order solution of the gradient equation, a comparison with the published conditions at two and three loops, and a test with the MS-bar β and υ.
 
 If you use this atlas, please cite Schnetz's work alongside it:
 

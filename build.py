@@ -116,14 +116,16 @@ NOTE = (
     'At six loops only the sum over the marked vertex is calculated, and upsilon_dZ gives '
     'its poles [z^[6], ..., z^[1]] in zeta notation: sum_v (Z_jv - Z_iv), with momentum '
     'entering at the end of leg j or of leg i.  upsilon is a quarter of the last one.  '
-    'All of it is in the coupling of this atlas: (-1)^L times the values in the '
-    'coupling of arXiv:2507.20761.')
+    'All of it is in the coupling lambda of this atlas.  In the usual coupling '
+    'g = i*lambda every L-loop coefficient of beta, gamma and upsilon is (-1)^L times '
+    'the one given here.')
 
 # The page's record of upsilon -> the keys of the export.
 UPSILON = {'value': 'upsilon', 'value_z': 'upsilon_z', 'dZ': 'upsilon_dZ'}
 UPSILON_POLES = ('labels', 'orders', 'rows')
 UPSILON_CREDIT = ('The calculation of upsilon from marked Feynman integrals, with the marked pole tables, was performed '
-                  'by Claude Opus 5.5 at three and four loops and by Claude Opus 5.6 at five and six loops.')
+                  'by Claude Opus 5.5 at three and four loops, by Claude Opus 5.5 and Claude Opus 5.6 at five loops, '
+                  'and by Claude Opus 5.6 at six loops.')
 
 
 def extract_data(html):
@@ -148,8 +150,8 @@ def export(data, out):
                 "https://github.com/oliverschnetz/HyperlogProcedures",
             'comparison':
                 'The two- and three-loop MS-bar values agree structure by structure '
-                'with L. Benfatto and O. Zanusso, arXiv:2507.20761, whose convention '
-                'uses i*lambda, a relative (-1)^L.',
+                'with L. Benfatto and O. Zanusso, https://arxiv.org/abs/2507.20761, who '
+                'use the usual coupling g = i*lambda, a relative (-1)^L.',
             'extraction':
                 'Structures and coefficients extracted from HyperlogProcedures and '
                 'recomputed by tensorial minimal subtraction with Claude Fable 5.1.  '
@@ -200,7 +202,8 @@ GRAD_NOTE = (
     'first_needed how many are new at each level.  Each condition is reduced modulo the lower-loop '
     'conditions times monomials and the weaker levels.  Every condition holds for the MS-bar beta '
     'and upsilon of phi3_atlas.json.')
-GRAD_CREDIT = 'The conditions were derived and checked by Claude Opus 5.5.'
+GRAD_CREDIT = ('The conditions were derived by Claude Opus 5.5 and checked by Claude Opus 5.5 and '
+               'Claude Opus 5.6.')
 
 
 def publish_conditions(src, data):
@@ -262,7 +265,8 @@ def credit(n_structures, mb):
         'HyperlogProcedures</a> 0.8; the structures and their β and γ coefficients '
         'were extracted and recomputed by tensorial minimal subtraction (MS-bar) with '
         'Claude Fable 5.1. The calculation of υ, with the marked pole tables, was performed by '
-        'Claude Opus 5.5 at three and four loops and by Claude Opus 5.6 at five and six loops. '
+        'Claude Opus 5.5 at three and four loops, by Claude Opus 5.5 and Claude Opus 5.6 at five '
+        'loops, and by Claude Opus 5.6 at six loops. '
         f'The full set of {n_structures} structures is available as '
         f'<a href="{JSON_NAME}" download>{JSON_NAME}</a> ({mb:.1f} MB). Provenance, '
         f'citation and licence (CC BY 4.0): <a href="{REPO}">'
