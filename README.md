@@ -133,6 +133,8 @@ At a fixed point the quadratic operators have the dimensions d − 2 + γ, with 
 
 At every loop order the singlet contributions add up to Schnetz's γ<sub>m</sub>, for general n. That γ<sub>m</sub> is defined with the opposite sign. The contributions of λ<sub>abc</sub>φ<sub>b</sub>φ<sub>c</sub> add up to β/λ − γ<sub>φ</sub> with Schnetz's β and γ<sub>φ</sub>. In the O(N) theory of N fields φ<sub>i</sub> and a singlet χ, with the couplings χφ<sub>i</sub>φ<sub>i</sub> and χ³, the operators φ<sub>i</sub>φ<sub>i</sub> and χ² mix. The terms reproduce their mixing matrix in [arXiv:2101.10018](https://arxiv.org/abs/2101.10018) through five loops, up to the (−1)<sup>L</sup> of the usual coupling. At n = 1 the singlet gives 1/ν = 2 − γ of percolation, in agreement with [arXiv:2103.16224](https://arxiv.org/abs/2103.16224) through order ε⁵. For the singlet and the traceless m² of the Potts theory, the Z-poles satisfy the RG pole equations through six loops.
 
+The list of terms is complete. A separate program, which does not use the atlas, makes every graph with one m² and two external legs through six loops. The graphs are 1PI apart from self-energies on the legs. They are exactly the 61352 terms.
+
 ## The antisymmetric υ
 
 The 2422 asymmetric 1PI propagator structures at three, four, five and six loops (1, 18, 197
